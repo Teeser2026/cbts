@@ -3599,6 +3599,21 @@ body.phase-3 .mob-tabs {
   z-index: 10000;
 }
 
+/* Entity: phone — Finish reading as a solid bottom bar below the book, never over the text */
+@media (max-width: 599px) {
+  .entity-overlay .entity-continue {
+    position: static !important; transform: none !important; flex: 0 0 auto !important;
+    display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
+    min-height: 48px !important; padding: 0 16px env(safe-area-inset-bottom) !important; box-sizing: border-box !important;
+    background: #111 !important; border-top: 1px solid rgba(255,255,255,0.12) !important;
+    font-size: 18px !important; letter-spacing: 0.04em !important; color: rgba(255,255,255,0.75) !important;
+    text-shadow: none !important;
+  }
+  .entity-overlay .entity-continue span { display: inline !important; font-size: 12px !important; margin: 0 !important; opacity: 0.6 !important; letter-spacing: 0.06em !important; }
+  .entity-overlay .entity-continue span::before { content: '\00B7\00A0'; }
+  .entity-overlay .entity-continue.done { color: #fff !important; }
+}
+
 /* ═══ DOCUMENT OVERLAY (S237 — iframe wrapper for GPA reader etc.) ═══ */
 .document-overlay {
   position: fixed; inset: 0; z-index: 9999;
@@ -7605,7 +7620,10 @@ function renderEntity(turnData) {
 
   const btn = document.createElement('div');
   btn.className = 'entity-continue';
-  btn.textContent = 'Finish reading';
+  btn.innerHTML = 'Finish reading<span style="display:block;font-size:0.5em;letter-spacing:0.12em;opacity:0.75;margin-top:4px">Your page is saved</span>';
+  btn.style.textAlign = 'center';
+  btn.style.display = 'block';
+  btn.style.color = 'rgba(255,255,255,0.35)';
   overlay.appendChild(btn);
 
   document.body.appendChild(overlay);
@@ -7621,7 +7639,8 @@ function renderEntity(turnData) {
     if (e.data.type === 'entity-finished') {
       window.removeEventListener('message', entityMsgHandler);
       btn.style.display = 'block';
-      setTimeout(() => { btn.style.color = 'rgba(255,255,255,0.35)'; }, 300);
+      btn.classList.add('done');
+      setTimeout(() => { btn.style.color = 'rgba(255,255,255,0.6)'; }, 300);
     }
   });
 
